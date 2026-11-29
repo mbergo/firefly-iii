@@ -1,0 +1,184 @@
+<%- include('partials/header') %>
+
+<%
+  const usedPct = totalBudgeted > 0 ? Math.min(100, Math.round((totalSpent / totalBudgeted) * 100)) : 0;
+  const remainPct = totalBudgeted > 0 ? Math.max(0, Math.min(100, Math.round((totalLeft / totalBudgeted) * 100))) : 0;
+%>
+
+<div class="page-header">
+  <div>
+    <h1>Budgets</h1>
+    <p class="page-subtitle">Monthly spending envelopes &middot; <%= range.label %></p>
+  </div>
+  <div class="page-header-actions">
+    <button type="button" class="btn btn-success" data-open-modal="createBudgetModal">
+      <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span>
+      <span>New Budget</span>
+    </button>
+  </div>
+</div>
+
+<div class="kpi-grid kpi-grid-3">
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text">Total Budgeted</div>
+        <div class="info-box-number text-secondary"><%= formatMoney(totalBudgeted) %></div>
+      </div>
+      <div class="info-box-icon bg-blue">
+        <span class="material-symbols-outlined">pie_chart</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row">
+        <span>Active envelopes</span>
+        <span class="mono" style="color:var(--ff-text);font-weight:600;"><%= budgets.length %> budgets</span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill sec" style="width:100%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text">Spent in Budgets</div>
+        <div class="info-box-number text-danger"><%= formatMoney(totalSpent) %></div>
+      </div>
+      <div class="info-box-icon bg-red">
+        <span class="material-symbols-outlined">trending_down</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row mono">
+        <span>Unbudgeted: <%= formatMoney(unbudgetedSpent) %></span>
+        <span><%= usedPct %>% used</span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill neg" style="width:<%= usedPct %>%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text">Left to Spend</div>
+        <div class="info-box-number <%= totalLeft >= 0 ? 'text-mint' : 'text-danger' %>"><%= formatMoney(totalLeft) %></div>
+      </div>
+      <div class="info-box-icon bg-mint">
+        <span class="material-symbols-outlined">check_circle</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row mono">
+        <span>Remaining headroom</span>
+        <span class="<%= totalLeft >= 0 ? 'text-mint' : 'text-danger' %>"><%= remainPct %>% left</span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill" style="width:<%= remainPct %>%;<%= totalLeft < 0 ? 'background:var(--ff-danger);' : '' %>"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="box box-success">
+  <div class="box-header">
+    <div class="box-header-title">
+      <span class="material-symbols-outlined text-mint" style="font-size:20px;">pie_chart</span>
+      <h3 class="box-title">Active Budgets</h3>
+    </div>
+  </div>
+  <div class="box-body no-padding">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Budget</th>
+            <th>Period Limit</th>
+            <th class="text-right">Spent</th>
+            <th class="text-right">Left</th>
+            <th style="width:220px;">Usage</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% budgets.forEach(function(b) {
+            const barClass = b.pct > 100 ? 'red' : (b.pct > 80 ? 'yellow' : 'green');
+            const pctColor = b.pct > 100 ? 'text-danger' : (b.pct > 80 ? 'text-warning' : 'text-mint');
+          %>
+            <tr>
+              <td>
+                <a href="/transactions?budgetId=<%= b.id %>"><strong><%= b.name %></strong></a>
+                <% if (b.notes) { %>
+                  <div class="text-muted" style="font-size:12px;"><%= b.notes %></div>
+                <% } %>
+              </td>
+              <td>
+                <form method="POST" action="/budgets/<%= b.id %>/limit" class="inline-form">
+                  <input name="limitAmount" type="number" step="0.01" min="0" value="<%= b.limitAmount %>" class="form-control mono" style="width:110px;" />
+                  <button type="submit" class="btn btn-xs btn-primary">Save</button>
+                </form>
+              </td>
+              <td class="text-right mono text-danger"><%= formatMoney(b.spent) %></td>
+              <td class="text-right mono <%= b.left >= 0 ? 'text-success' : 'text-danger' %>" style="font-weight:700;">
+                <%= formatMoney(b.left) %>
+              </td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="progress" style="flex:1;">
+                    <div class="progress-bar <%= barClass %>" style="width:<%= Math.min(100, b.pct) %>%"></div>
+                  </div>
+                  <span class="mono <%= pctColor %>" style="font-size:12px;width:42px;text-align:right;font-weight:700;"><%= b.pct %>%</span>
+                </div>
+              </td>
+              <td class="text-right">
+                <form method="POST" action="/budgets/<%= b.id %>/delete" style="display:inline;">
+                  <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+          <% if (budgets.length === 0) { %>
+            <tr><td colspan="6" class="text-center text-muted">No budgets yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Create Budget Modal -->
+<div id="createBudgetModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Create Budget</h3>
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <form method="POST" action="/budgets/create">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="bName">Budget Name *</label>
+            <input id="bName" name="name" class="form-control" required placeholder="e.g., Healthcare" />
+          </div>
+          <div class="form-group full">
+            <label for="bLimit">Period Limit (<%= currency.symbol %>)</label>
+            <input id="bLimit" name="limitAmount" type="number" step="0.01" min="0" value="250" class="form-control" required />
+          </div>
+          <div class="form-group full">
+            <label for="bNotes">Notes</label>
+            <input id="bNotes" name="notes" class="form-control" placeholder="Optional description" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-success">Store Budget</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

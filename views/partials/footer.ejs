@@ -1,0 +1,301 @@
+  </main>
+
+  <!-- Floating Firefly Copilot Orb & Pill (Velvety Obsidian Mint) -->
+  <button
+    id="ffAiOrbPill"
+    class="ff-ai-orb-pill"
+    type="button"
+    aria-label="Open Firefly Copilot"
+  >
+    <span class="ff-ai-orb-pill-dot" aria-hidden="true"></span>
+    <span>Firefly Copilot</span>
+    <kbd>&#8984;K</kbd>
+  </button>
+
+  <button
+    id="ffAiOrb"
+    class="ff-ai-orb"
+    type="button"
+    aria-label="Open Firefly Copilot"
+    title="Firefly Copilot — click to chat, drag to move (⌘K)"
+  >
+    <span class="ff-ai-orb-ring" aria-hidden="true"></span>
+    <span class="ff-ai-orb-badge" aria-hidden="true"></span>
+    <span class="ff-ai-orb-inner" aria-hidden="true">
+      <span class="material-symbols-outlined">auto_awesome</span>
+    </span>
+  </button>
+
+  <section id="ffAiPanel" class="ff-ai-panel" aria-label="Firefly Copilot">
+    <div class="ff-ai-header">
+      <div class="ff-ai-header-left">
+        <span class="ff-ai-dot" aria-hidden="true">
+          <span class="material-symbols-outlined">auto_awesome</span>
+        </span>
+        <div style="min-width:0;">
+          <div class="ff-ai-title">Firefly Copilot</div>
+          <div id="ffAiSubtitle" class="ff-ai-subtitle">Ready to fill &amp; manage your finances</div>
+        </div>
+      </div>
+      <div class="ff-ai-header-actions">
+        <button id="ffAiSettingsBtn" class="ff-ai-icon-btn" type="button" title="AI Settings" data-open-ai-settings>
+          <span class="material-symbols-outlined" style="font-size:16px;">settings</span>
+        </button>
+        <button id="ffAiReset" class="ff-ai-icon-btn" type="button" title="New conversation">
+          <span class="material-symbols-outlined" style="font-size:16px;">refresh</span>
+        </button>
+        <button id="ffAiClose" class="ff-ai-icon-btn" type="button" title="Close">
+          <span class="material-symbols-outlined" style="font-size:17px;">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="ffAiRolesBar" class="ff-ai-roles-bar" role="tablist" aria-label="Assistant role">
+      <button type="button" class="ff-ai-role-tab active" data-ai-role="bookkeeper" role="tab" aria-selected="true">Bookkeeper</button>
+      <button type="button" class="ff-ai-role-tab" data-ai-role="coach" role="tab" aria-selected="false">Coach</button>
+      <button type="button" class="ff-ai-role-tab" data-ai-role="planner" role="tab" aria-selected="false">Planner</button>
+      <button type="button" class="ff-ai-role-tab" data-ai-role="quick" role="tab" aria-selected="false">Quick Entry</button>
+    </div>
+
+    <div id="ffAiVoiceBar" class="ff-ai-voice-bar" aria-live="polite">
+      <div class="ff-ai-voice-bar-left">
+        <div id="ffAiVoiceWave" class="ff-ai-voice-wave" aria-hidden="true">
+          <span></span><span></span><span></span><span></span>
+        </div>
+        <div class="ff-ai-voice-meta">
+          <div id="ffAiVoiceStatus" class="ff-ai-voice-status">Connecting voice...</div>
+          <div class="ff-ai-voice-hint">Speak naturally — I will confirm everything you say</div>
+        </div>
+      </div>
+      <div class="ff-ai-voice-controls">
+        <button id="ffAiRefreshNowBtn" class="ff-ai-voice-chip" type="button" style="display:none;" title="Apply saved changes to this page">Refresh</button>
+        <button id="ffAiMuteBtn" class="ff-ai-voice-ctrl" type="button" title="Mute microphone">Mute</button>
+        <button id="ffAiEndVoiceBtn" class="ff-ai-voice-ctrl end" type="button" title="End live voice chat">End</button>
+      </div>
+    </div>
+
+    <div id="ffAiMessages" class="ff-ai-messages"></div>
+
+    <div id="ffAiDictateBar" class="ff-ai-dictate-bar" aria-live="polite">
+      <div class="ff-ai-dictate-left">
+        <span id="ffAiDictateDot" class="ff-ai-dictate-dot" aria-hidden="true"></span>
+        <span id="ffAiDictateLabel" class="ff-ai-dictate-label">Recording audio...</span>
+      </div>
+      <div class="ff-ai-dictate-actions">
+        <button id="ffAiDictateSecondaryBtn" class="ff-ai-dictate-btn" type="button">Cancel</button>
+        <button id="ffAiDictatePrimaryBtn" class="ff-ai-dictate-btn primary" type="button">Stop &amp; Transcribe</button>
+      </div>
+    </div>
+
+    <div class="ff-ai-composer">
+      <button
+        id="ffAiDictateBtn"
+        class="ff-ai-tool-btn"
+        type="button"
+        aria-label="Record and transcribe audio"
+        title="Dictate &amp; transcribe audio (Gemini 3.5 Transcribe)"
+      >
+        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">mic</span>
+      </button>
+      <button
+        id="ffAiAudioUploadBtn"
+        class="ff-ai-tool-btn"
+        type="button"
+        aria-label="Upload audio clip to transcribe"
+        title="Upload an audio clip to transcribe (Gemini 3.5 Transcribe)"
+      >
+        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">upload_file</span>
+      </button>
+      <input id="ffAiAudioFileInput" type="file" accept="audio/*" style="display:none;" />
+      <button
+        id="ffAiVoiceBtn"
+        class="ff-ai-voice-btn"
+        type="button"
+        aria-label="Start live two-way voice conversation"
+        title="Live two-way voice conversation (Gemini 3.8 Live)"
+      >
+        <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">graphic_eq</span>
+      </button>
+      <textarea
+        id="ffAiInput"
+        class="ff-ai-input"
+        rows="1"
+      ></textarea>
+      <button id="ffAiSend" class="ff-ai-send" type="button">Send</button>
+    </div>
+  </section>
+
+  <!-- AI Model & Agent Settings Modal -->
+  <div id="ffAiSettingsModal" class="modal-backdrop ff-ai-settings-backdrop" role="dialog" aria-modal="true" aria-labelledby="ffAiSettingsTitle">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-header">
+        <div class="ff-ai-header-left">
+          <span class="ff-ai-dot" aria-hidden="true">
+            <span class="material-symbols-outlined">auto_awesome</span>
+          </span>
+          <div>
+            <h3 id="ffAiSettingsTitle">AI Model &amp; Copilot Settings</h3>
+            <div class="box-sub">Switch between Gemini, OpenAI, Claude &amp; Grok with full Firefly III tools</div>
+          </div>
+        </div>
+        <button type="button" class="modal-close" data-close-ai-settings aria-label="Close">&times;</button>
+      </div>
+      <form id="ffAiSettingsForm">
+        <input type="hidden" id="ffAiModelSelect" name="model" value="auto" />
+        <div class="modal-body">
+          <div class="form-group full" style="margin-bottom:14px;">
+            <label>AI Provider</label>
+            <div id="ffAiProviderTabs" class="ff-provider-tabs" role="tablist" aria-label="AI Provider">
+              <button type="button" class="ff-provider-tab active" data-provider-tab="gemini" role="tab" aria-selected="true">
+                <span class="ff-provider-dot ready" data-provider-dot="gemini" aria-hidden="true"></span>
+                <span>Gemini</span>
+              </button>
+              <button type="button" class="ff-provider-tab" data-provider-tab="openai" role="tab" aria-selected="false">
+                <span class="ff-provider-dot" data-provider-dot="openai" aria-hidden="true"></span>
+                <span>OpenAI</span>
+              </button>
+              <button type="button" class="ff-provider-tab" data-provider-tab="claude" role="tab" aria-selected="false">
+                <span class="ff-provider-dot" data-provider-dot="claude" aria-hidden="true"></span>
+                <span>Claude</span>
+              </button>
+              <button type="button" class="ff-provider-tab" data-provider-tab="grok" role="tab" aria-selected="false">
+                <span class="ff-provider-dot" data-provider-dot="grok" aria-hidden="true"></span>
+                <span>Grok</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="ffAiProviderNotice" class="ff-provider-notice" style="display:none;"></div>
+
+          <div class="form-group full" style="margin-bottom:16px;">
+            <label>Select Active Text Model</label>
+            <div id="ffAiModelCards" class="ff-model-cards" role="radiogroup" aria-label="Active AI model">
+              <!-- Gemini -->
+              <button type="button" class="ff-model-card active" data-select-model="auto" data-model-provider="gemini" role="radio" aria-checked="true">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">Auto &mdash; Smart Routing</span>
+                  <span class="ff-model-card-badge recommended">Recommended</span>
+                </div>
+                <div class="ff-model-card-desc">Routes quick logging to Flash Lite and complex financial analysis to Hydrogen.</div>
+              </button>
+              <button type="button" class="ff-model-card" data-select-model="gemini-3.1-flash-lite" data-model-provider="gemini" role="radio" aria-checked="false">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">Gemini 3.1 Flash Lite</span>
+                  <span class="ff-model-card-badge fast">Fastest</span>
+                </div>
+                <div class="ff-model-card-desc">Low-latency responses for rapid expense entry, form fills, and quick lookups.</div>
+              </button>
+              <button type="button" class="ff-model-card" data-select-model="gemini-4-hydrogen" data-model-provider="gemini" role="radio" aria-checked="false">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">Gemini 4 Hydrogen</span>
+                  <span class="ff-model-card-badge deep">Deep Reasoning</span>
+                </div>
+                <div class="ff-model-card-desc">Higher accuracy for multi-step ledger audits, cashflow planning, and budgeting.</div>
+              </button>
+
+              <!-- OpenAI -->
+              <button type="button" class="ff-model-card" data-select-model="openai:gpt-4.1" data-model-provider="openai" role="radio" aria-checked="false" style="display:none;">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">GPT-4.1</span>
+                  <span class="ff-model-card-badge deep">Flagship</span>
+                </div>
+                <div class="ff-model-card-desc">Strong multi-step tool calling, financial synthesis, and structured ledger updates.</div>
+              </button>
+              <button type="button" class="ff-model-card" data-select-model="openai:gpt-4.1-mini" data-model-provider="openai" role="radio" aria-checked="false" style="display:none;">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">GPT-4.1 Mini</span>
+                  <span class="ff-model-card-badge fast">Fastest</span>
+                </div>
+                <div class="ff-model-card-desc">Fast, cost-efficient OpenAI model for everyday transaction logging and queries.</div>
+              </button>
+
+              <!-- Anthropic Claude -->
+              <button type="button" class="ff-model-card" data-select-model="claude:claude-sonnet-4-5" data-model-provider="claude" role="radio" aria-checked="false" style="display:none;">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">Claude Sonnet 4.5</span>
+                  <span class="ff-model-card-badge deep">Balanced</span>
+                </div>
+                <div class="ff-model-card-desc">Thoughtful financial coaching, careful confirmation, and reliable tool execution.</div>
+              </button>
+              <button type="button" class="ff-model-card" data-select-model="claude:claude-haiku-4-5" data-model-provider="claude" role="radio" aria-checked="false" style="display:none;">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">Claude Haiku 4.5</span>
+                  <span class="ff-model-card-badge fast">Fastest</span>
+                </div>
+                <div class="ff-model-card-desc">Snappy Anthropic model built for rapid bookkeeping and quick ledger answers.</div>
+              </button>
+
+              <!-- xAI Grok -->
+              <button type="button" class="ff-model-card" data-select-model="grok:grok-3" data-model-provider="grok" role="radio" aria-checked="false" style="display:none;">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">Grok 3</span>
+                  <span class="ff-model-card-badge deep">Flagship</span>
+                </div>
+                <div class="ff-model-card-desc">xAI flagship model for deep spending breakdowns, planning, and full tool control.</div>
+              </button>
+              <button type="button" class="ff-model-card" data-select-model="grok:grok-3-mini" data-model-provider="grok" role="radio" aria-checked="false" style="display:none;">
+                <div class="ff-model-card-head">
+                  <span class="ff-model-card-name">Grok 3 Mini</span>
+                  <span class="ff-model-card-badge fast">Fastest</span>
+                </div>
+                <div class="ff-model-card-desc">Fast xAI reasoning model for quick expense capture and budget checks.</div>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="ffAiRoleSelect">Assistant Role</label>
+              <select id="ffAiRoleSelect" name="assistantRole" class="form-control">
+                <option value="bookkeeper">Bookkeeper &mdash; Logging &amp; ledger</option>
+                <option value="coach">Budget Coach &mdash; Habits &amp; goals</option>
+                <option value="planner">Cashflow Planner &mdash; Bills &amp; runway</option>
+                <option value="quick">Quick Entry &mdash; Rapid logging</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ffAiVoiceSelect">Live Voice (Gemini 3.8 Live)</label>
+              <select id="ffAiVoiceSelect" name="voiceName" class="form-control">
+                <option value="Zephyr">Zephyr &mdash; Warm &amp; Clear</option>
+                <option value="Puck">Puck &mdash; Bright &amp; Upbeat</option>
+                <option value="Kore">Kore &mdash; Calm &amp; Firm</option>
+                <option value="Charon">Charon &mdash; Deep &amp; Steady</option>
+                <option value="Fenrir">Fenrir &mdash; Expressive</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ffAiThinkingSelect">Reasoning Depth (Gemini)</label>
+              <select id="ffAiThinkingSelect" name="thinkingLevel" class="form-control">
+                <option value="LOW">Low &mdash; Fastest</option>
+                <option value="MEDIUM">Medium &mdash; Balanced</option>
+                <option value="HIGH">High &mdash; Deep multi-step</option>
+                <option value="XHIGH">Extra High &mdash; Max depth</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="ffAiModeSelect">Action Mode</label>
+              <select id="ffAiModeSelect" name="interactionMode" class="form-control">
+                <option value="direct">Execute Directly</option>
+                <option value="review">Review Forms First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="ff-ai-modal-stack">
+            <span><strong style="color:var(--ff-text);">Voice:</strong> Gemini 3.8 Live</span>
+            <span><strong style="color:var(--ff-text);">Dictation:</strong> Gemini 3.5 Transcribe</span>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-close-ai-settings>Cancel</button>
+          <button type="submit" class="btn btn-primary">Apply Model &amp; Settings</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/ai-live.js"></script>
+  <script src="/js/ai-orb.js"></script>
+</body>
+</html>

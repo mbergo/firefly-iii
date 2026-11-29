@@ -1,0 +1,176 @@
+<%- include('partials/header') %>
+
+<%
+  const fundedPct = totalTarget > 0 ? Math.min(100, Math.round((totalSaved / totalTarget) * 1000) / 10) : 0;
+%>
+
+<div class="page-header">
+  <div>
+    <h1>Piggy Banks</h1>
+    <p class="page-subtitle">Savings targets linked to your asset accounts</p>
+  </div>
+  <div class="page-header-actions">
+    <button type="button" class="btn btn-success" data-open-modal="createPiggyModal">
+      <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span>
+      <span>New Piggy Bank</span>
+    </button>
+  </div>
+</div>
+
+<div class="kpi-grid kpi-grid-2">
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text">Total Saved in Piggy Banks</div>
+        <div class="info-box-number text-mint"><%= formatMoney(totalSaved) %></div>
+      </div>
+      <div class="info-box-icon bg-mint">
+        <span class="material-symbols-outlined">savings</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row mono">
+        <span>Overall funding progress</span>
+        <span class="text-mint" style="font-weight:700;"><%= fundedPct %>% funded</span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill" style="width:<%= fundedPct %>%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text">Combined Target</div>
+        <div class="info-box-number text-secondary"><%= formatMoney(totalTarget) %></div>
+      </div>
+      <div class="info-box-icon bg-blue">
+        <span class="material-symbols-outlined">flag</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row mono">
+        <span>Active savings goals</span>
+        <span style="color:var(--ff-text);font-weight:600;"><%= piggyBanks.length %> piggy banks</span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill sec" style="width:100%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="box box-info">
+  <div class="box-header">
+    <div class="box-header-title">
+      <span class="material-symbols-outlined text-secondary" style="font-size:20px;">savings</span>
+      <h3 class="box-title">Active Piggy Banks (<%= piggyBanks.length %>)</h3>
+    </div>
+  </div>
+  <div class="box-body no-padding">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Piggy Bank</th>
+            <th>Linked Account</th>
+            <th class="text-right">Saved</th>
+            <th class="text-right">Target</th>
+            <th style="width:190px;">Progress</th>
+            <th>Add / Remove Money</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% piggyBanks.forEach(function(pb) { %>
+            <tr>
+              <td>
+                <strong><%= pb.name %></strong>
+                <% if (pb.targetDate) { %>
+                  <div class="text-muted mono" style="font-size:12px;">Target date: <%= pb.targetDate %></div>
+                <% } %>
+              </td>
+              <td><%= pb.accountName %></td>
+              <td class="text-right mono text-success" style="font-weight:700;"><%= formatMoney(pb.currentAmount) %></td>
+              <td class="text-right mono"><%= formatMoney(pb.targetAmount) %></td>
+              <td>
+                <div style="display:flex;align-items:center;gap:10px;">
+                  <div class="progress" style="flex:1;">
+                    <div class="progress-bar <%= pb.pct >= 100 ? 'green' : '' %>" style="width:<%= Math.min(100, pb.pct) %>%"></div>
+                  </div>
+                  <span class="mono" style="font-size:12px;font-weight:700;color:var(--ff-text);"><%= pb.pct %>%</span>
+                </div>
+              </td>
+              <td>
+                <form method="POST" action="/piggy-banks/<%= pb.id %>/adjust" class="inline-form">
+                  <input name="amount" type="number" step="0.01" min="0.01" placeholder="50" class="form-control mono" style="width:86px;" required />
+                  <button type="submit" name="direction" value="add" class="btn btn-xs btn-success">+ Add</button>
+                  <button type="submit" name="direction" value="remove" class="btn btn-xs btn-warning">&minus; Take</button>
+                </form>
+              </td>
+              <td class="text-right">
+                <form method="POST" action="/piggy-banks/<%= pb.id %>/delete" style="display:inline;">
+                  <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+          <% if (piggyBanks.length === 0) { %>
+            <tr><td colspan="7" class="text-center text-muted">No piggy banks yet.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Create Piggy Bank Modal -->
+<div id="createPiggyModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Create Piggy Bank</h3>
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <form method="POST" action="/piggy-banks/create">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group full">
+            <label for="pbName">Name *</label>
+            <input id="pbName" name="name" class="form-control" required placeholder="e.g., New Bicycle" />
+          </div>
+          <div class="form-group full">
+            <label for="pbAccount">Linked Asset Account</label>
+            <select id="pbAccount" name="accountId" class="form-control">
+              <% assetAccounts.forEach(function(acc) { %>
+                <option value="<%= acc.id %>"><%= acc.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="pbTarget">Target Amount (<%= currency.symbol %>) *</label>
+            <input id="pbTarget" name="targetAmount" type="number" step="0.01" min="1" value="500" class="form-control" required />
+          </div>
+          <div class="form-group">
+            <label for="pbCurrent">Initial Saved (<%= currency.symbol %>)</label>
+            <input id="pbCurrent" name="currentAmount" type="number" step="0.01" min="0" value="0" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="pbDate">Target Date</label>
+            <input id="pbDate" name="targetDate" type="date" class="form-control" />
+          </div>
+          <div class="form-group">
+            <label for="pbNotes">Notes</label>
+            <input id="pbNotes" name="notes" class="form-control" placeholder="Optional" />
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-success">Store Piggy Bank</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

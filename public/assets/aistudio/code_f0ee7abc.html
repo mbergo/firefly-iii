@@ -1,0 +1,760 @@
+<!DOCTYPE html><html class="dark" lang="en" style="width: 1280px; height: 1722px; overflow: hidden; position: relative;"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0" name="viewport"><meta content="web_dashboard" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&amp;family=Manrope:wght@100..900&amp;display=swap" rel="stylesheet"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300..800;1,300..800&amp;family=Inter:wght@300..800&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "secondary-fixed": "#c0e8ff",
+          "surface-slate-high": "#212d3d",
+          "warning": "#fb923c",
+          "on-secondary-container": "#8ccbeb",
+          "tertiary": "#79d6d0",
+          "money-transfer": "#0bc1e5",
+          "on-tertiary-fixed": "#00201e",
+          "kpi-sky": "#127caf",
+          "tertiary-container": "#52b1ab",
+          "tertiary-fixed-dim": "#79d6d0",
+          "on-secondary-fixed": "#001f2b",
+          "surface-container-high": "#262a30",
+          "surface-obsidian": "#090d12",
+          "on-primary-fixed": "#002113",
+          "text-muted": "#94a3b8",
+          "danger": "#f87171",
+          "on-error": "#690005",
+          "surface-dim": "#101419",
+          "primary-container": "#10b981",
+          "background": "#101419",
+          "on-primary-fixed-variant": "#005236",
+          "surface-container-low": "#181c21",
+          "surface-tint": "#4edea3",
+          "error": "#ffb4ab",
+          "on-tertiary-fixed-variant": "#00504c",
+          "kpi-orange": "#c84e10",
+          "on-primary-container": "#00422b",
+          "outline-subtle": "#243244",
+          "text-primary": "#f1f5f9",
+          "surface-bright": "#36393f",
+          "on-background": "#e0e2ea",
+          "mint-accent": "#34d399",
+          "surface-slate-card": "#192330",
+          "inverse-surface": "#e0e2ea",
+          "outline": "#86948a",
+          "on-secondary-fixed-variant": "#004d66",
+          "tertiary-fixed": "#95f3ec",
+          "surface-midnight": "#0f151d",
+          "secondary": "#90cfef",
+          "surface-variant": "#31353b",
+          "surface-container-highest": "#31353b",
+          "on-surface": "#e0e2ea",
+          "on-secondary": "#003547",
+          "outline-variant": "#3c4a42",
+          "kpi-fuchsia": "#b347be",
+          "money-negative": "#e69f89",
+          "kpi-indigo": "#6f60ea",
+          "inverse-primary": "#006c49",
+          "error-container": "#93000a",
+          "primary-fixed": "#6ffbbe",
+          "primary-fixed-dim": "#4edea3",
+          "secondary-fixed-dim": "#90cfef",
+          "surface-container-lowest": "#0a0e14",
+          "surface-container": "#1c2025",
+          "secondary-container": "#015772",
+          "on-tertiary-container": "#00403e",
+          "surface": "#101419",
+          "money-positive": "#6bc427",
+          "surface-slate-low": "#141c26",
+          "primary": "#4edea3",
+          "inverse-on-surface": "#2d3136",
+          "money-neutral": "#64748b",
+          "on-error-container": "#ffdad6",
+          "on-primary": "#003824",
+          "on-surface-variant": "#bbcabf",
+          "on-tertiary": "#003735"
+        },
+        "borderRadius": {
+          "DEFAULT": "1rem",
+          "lg": "2rem",
+          "xl": "3rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-lg": "1.5rem",
+          "margin": "1rem",
+          "gutter-lg": "1.5rem",
+          "space-md": "1rem",
+          "gutter": "1rem",
+          "space-xs": "0.25rem",
+          "margin-tablet": "1.5rem",
+          "space-xl": "2rem",
+          "space-sm": "0.5rem",
+          "margin-desktop": "2rem"
+        },
+        "fontFamily": {
+          "tabular-figure": ["Hanken Grotesk"],
+          "headline-lg": ["Manrope"],
+          "display-balance-mobile": ["Manrope"],
+          "headline-md": ["Manrope"],
+          "caption": ["Hanken Grotesk"],
+          "label-caps": ["Hanken Grotesk"],
+          "title-card": ["Manrope"],
+          "headline-lg-mobile": ["Manrope"],
+          "body-base": ["Hanken Grotesk"],
+          "display-balance": ["Manrope"],
+          "body-medium": ["Hanken Grotesk"],
+          "tabular-figure-sm": ["Hanken Grotesk"]
+        },
+        "fontSize": {
+          "tabular-figure": ["15px", {"lineHeight": "20px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "headline-lg": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "display-balance-mobile": ["28px", {"lineHeight": "36px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+          "headline-md": ["18px", {"lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "caption": ["12px", {"lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600"}],
+          "title-card": ["16px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+          "headline-lg-mobile": ["20px", {"lineHeight": "28px", "letterSpacing": "-0.015em", "fontWeight": "700"}],
+          "body-base": ["14px", {"lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "400"}],
+          "display-balance": ["36px", {"lineHeight": "44px", "letterSpacing": "-0.03em", "fontWeight": "700"}],
+          "body-medium": ["14px", {"lineHeight": "22px", "letterSpacing": "0em", "fontWeight": "500"}],
+          "tabular-figure-sm": ["13px", {"lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "600"}]
+        }
+      }
+    }
+  };</script><style id="jetbrains-mono-styles">
+  :root {
+    --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'JetBrains Mono', monospace !important;
+    letter-spacing: -0.02em;
+  }
+  [class*="display-balance"], [class*="tabular-figure"], [class*="font-headline-"], [class*="font-title-"], [class*="font-label-"] {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-feature-settings: 'tnum' on, 'zero' on;
+  }
+  th, td, code, pre {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-feature-settings: 'tnum' on;
+  }
+  .font-display-balance, .font-display-balance-mobile, .font-tabular-figure, .font-tabular-figure-sm {
+    white-space: nowrap !important;
+  }
+</style></head><body class="bg-surface font-body-base text-body-base text-on-surface min-h-screen" data-new-gr-c-s-check-loaded="14.1351.0" data-gr-ext-installed=""><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col overflow-y-auto"><div class="h-16 px-space-lg flex items-center gap-space-sm"><div class="w-9 h-9 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container"><span class="material-symbols-outlined text-[20px]">local_fire_department</span></div><div class="flex flex-col"><span class="font-headline-md text-headline-md tracking-tight text-on-surface">Firefly III</span><span class="font-caption text-caption text-text-muted">v6.1.18 Stable</span></div></div><nav class="flex-1 px-space-sm py-space-sm space-y-space-md" data-active-classes="bg-primary-container text-on-primary-container font-body-medium font-semibold shadow-[0_8px_24px_-4px_rgba(16,185,129,0.25)]"><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-muted">Overview</div><a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-space-xs rounded transition-all bg-primary-container text-on-primary-container font-body-medium font-semibold shadow-[0_8px_24px_-4px_rgba(16,185,129,0.25)]" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-muted">Financial Control</div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="budgets" href="#"><span class="material-symbols-outlined text-[20px]">pie_chart</span><span>Budgets</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="subscriptions-bills" href="#"><span class="material-symbols-outlined text-[20px]">receipt_long</span><span>Subscriptions &amp; Bills</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="piggy-banks" href="#"><span class="material-symbols-outlined text-[20px]">savings</span><span>Piggy Banks</span></a></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-muted">Accounting</div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="transactions" href="#"><span class="material-symbols-outlined text-[20px]">receipt</span><span>Transactions</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="expenses" href="#"><span class="material-symbols-outlined text-[20px]">trending_down</span><span>Expenses</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="revenue-income" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>Revenue / Income</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="transfers" href="#"><span class="material-symbols-outlined text-[20px]">swap_horiz</span><span>Transfers</span></a></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-muted">Accounts &amp; Classification</div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="asset-accounts" href="#"><span class="material-symbols-outlined text-[20px]">account_balance</span><span>Asset Accounts</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="expense-accounts" href="#"><span class="material-symbols-outlined text-[20px]">store</span><span>Expense Accounts</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="revenue-accounts" href="#"><span class="material-symbols-outlined text-[20px]">domain</span><span>Revenue Accounts</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="liabilities" href="#"><span class="material-symbols-outlined text-[20px]">credit_card</span><span>Liabilities</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="categories" href="#"><span class="material-symbols-outlined text-[20px]">label</span><span>Categories</span></a></div><div class="space-y-space-xs"><div class="px-space-sm py-space-xs font-label-caps text-label-caps uppercase tracking-wider text-text-muted">System &amp; Status</div><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="automation-rules" href="#"><span class="material-symbols-outlined text-[20px]">rule</span><span>Automation &amp; Rules</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="api-v1-summary" href="#"><span class="material-symbols-outlined text-[20px]">terminal</span><span>API v1 Summary</span></a><a class="flex items-center gap-space-sm px-space-sm py-space-xs rounded text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-all" data-path="api-v1-about" href="#"><span class="material-symbols-outlined text-[20px]">info</span><span>About Firefly III</span></a></div></nav><div class="p-space-md m-space-sm bg-surface-slate-low rounded flex items-center justify-between"><div class="flex items-center gap-space-sm"><span class="w-2.5 h-2.5 rounded-full bg-money-positive shadow-[0_0_12px_rgba(107,196,39,0.5)]"></span><span class="font-caption text-caption text-text-muted">Engine Synced</span></div><span class="material-symbols-outlined text-[18px] text-text-muted">cloud_done</span></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 flex items-center justify-between px-space-lg"><div class="flex items-center gap-space-md"><div class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-slate-low text-on-surface cursor-pointer hover:bg-surface-slate-high transition-colors"><span class="material-symbols-outlined text-mint-accent text-[18px]">calendar_month</span><span class="font-body-medium text-body-medium font-semibold text-text-primary">November 2026</span><span class="material-symbols-outlined text-text-muted text-[16px]">expand_more</span></div><div class="hidden lg:flex items-center gap-space-sm px-space-md py-space-xs bg-surface-slate-low rounded-full w-80"><span class="material-symbols-outlined text-text-muted text-[20px]">search</span><input class="bg-transparent border-0 outline-none text-on-surface placeholder:text-text-muted font-body-base text-body-base w-full" placeholder="Search transactions, rules, accounts..." type="text"></div></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-body-medium text-body-medium font-semibold hover:bg-mint-accent hover:text-on-primary-fixed transition-all shadow-[0_8px_24px_-4px_rgba(16,185,129,0.25)]" type="button"><span class="material-symbols-outlined text-[20px]">add</span><span>New Transaction</span></button><button class="relative w-9 h-9 rounded-full bg-surface-slate-low flex items-center justify-center text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-warning"></span></button><button class="w-9 h-9 rounded-full bg-surface-slate-low flex items-center justify-center text-on-surface-variant hover:bg-surface-slate-high hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">settings</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></header><main class="relative pt-16 bg-surface min-h-screen w-full px-space-lg py-space-lg"><div class="flex flex-col w-full space-y-space-lg">
+<!-- Top Welcome & Controls Strip -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-text-primary tracking-tight">Financial Overview</h1>
+<span class="inline-flex items-center px-space-xs py-0.5 rounded-full bg-primary-container/15 text-primary font-label-caps text-label-caps uppercase tracking-wider">Live Ledger</span>
+</div>
+<p class="font-body-base text-body-base text-text-muted mt-0.5">Welcome back · November 1 – November 30, 2026 · 30-Day Fiscal Period</p>
+</div>
+<!-- Quick Action Controls -->
+<div class="flex flex-wrap items-center gap-space-sm">
+<button class="group flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-slate-card text-on-surface hover:bg-surface-slate-high transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors text-[18px]">file_download</span>
+<span class="font-body-medium text-body-medium text-text-primary">Export Data</span>
+</button>
+<button class="group flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-surface-slate-card text-on-surface hover:bg-surface-slate-high transition-all shadow-sm" type="button">
+<span class="material-symbols-outlined text-text-muted group-hover:text-primary transition-colors text-[18px]">account_balance_wallet</span>
+<span class="font-body-medium text-body-medium text-text-primary">Manage Accounts</span>
+</button>
+<button class="flex items-center gap-space-xs px-space-md py-space-xs rounded-full bg-primary-container text-on-primary-container font-body-medium text-body-medium font-semibold hover:bg-mint-accent hover:text-on-primary-fixed transition-all shadow-[0_8px_24px_-4px_rgba(16,185,129,0.35)]" type="button">
+<span class="material-symbols-outlined text-[19px]">add_circle</span>
+<span>Record Transaction</span>
+</button>
+</div>
+</div>
+<!-- Key Metric KPI Strip (4 Columns) -->
+<div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-space-md">
+<!-- KPI 1: IN + OUT -->
+<div class="relative overflow-hidden rounded-lg bg-surface-slate-card p-space-lg shadow-md transition-all hover:translate-y-[-2px] hover:shadow-xl">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted">In + Out (Net Cashflow)</span>
+<div class="font-display-balance text-display-balance text-money-positive mt-1 tracking-tight">+$4,311.05</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-money-positive/10 flex items-center justify-center text-money-positive">
+<span class="material-symbols-outlined text-[22px]">swap_vert</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between text-caption pt-space-xs">
+<div class="flex items-center gap-1 text-money-positive">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>
+<span class="font-tabular-figure-sm text-tabular-figure-sm">+$6,750.00</span>
+<span class="text-text-muted font-caption text-caption">in</span>
+</div>
+<div class="flex items-center gap-1 text-money-negative">
+<span class="material-symbols-outlined text-[14px]">arrow_downward</span>
+<span class="font-tabular-figure-sm text-tabular-figure-sm">-$2,438.95</span>
+<span class="text-text-muted font-caption text-caption">out</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-low h-1.5 rounded-full mt-3 overflow-hidden flex">
+<div class="bg-money-positive h-full rounded-full" style="width: 73.5%;"></div>
+<div class="bg-money-negative h-full rounded-full ml-1" style="width: 26.5%;"></div>
+</div>
+</div>
+<!-- KPI 2: SUBSCRIPTIONS & FIXED -->
+<div class="relative overflow-hidden rounded-lg bg-surface-slate-card p-space-lg shadow-md transition-all hover:translate-y-[-2px] hover:shadow-xl">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted">Subscriptions (Paid / Unpaid)</span>
+<div class="font-display-balance text-display-balance text-text-primary mt-1 tracking-tight">-$1,804.20</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-kpi-orange/15 flex items-center justify-center text-warning">
+<span class="material-symbols-outlined text-[20px]">calendar_today</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between text-caption pt-space-xs">
+<span class="text-text-muted font-caption text-caption">Settled: 3 recurring items</span>
+<span class="inline-flex items-center px-2 py-0.5 rounded-full bg-warning/15 text-warning font-tabular-figure-sm text-tabular-figure-sm">
+          Unpaid: -$42.50
+        </span>
+</div>
+<div class="w-full bg-surface-slate-low h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-warning h-full rounded-full" style="width: 97.7%;"></div>
+</div>
+</div>
+<!-- KPI 3: LEFT TO SPEND -->
+<div class="relative overflow-hidden rounded-lg bg-surface-slate-card p-space-lg shadow-md transition-all hover:translate-y-[-2px] hover:shadow-xl">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted">Left to Spend</span>
+<div class="font-display-balance text-display-balance text-mint-accent mt-1 tracking-tight">$681.05</div>
+</div>
+<div class="relative flex items-center justify-center">
+<svg class="w-11 h-11 transform -rotate-90" viewBox="0 0 36 36">
+<path class="text-surface-slate-high" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-width="3"></path>
+<path class="text-mint-accent" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="currentColor" stroke-dasharray="71, 100" stroke-linecap="round" stroke-width="3"></path>
+</svg>
+<span class="absolute font-label-caps text-label-caps text-mint-accent">71%</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between text-caption pt-space-xs">
+<span class="text-text-muted font-caption text-caption">Safe daily pacing</span>
+<span class="font-tabular-figure text-tabular-figure text-text-primary">$340.52 <span class="text-text-muted font-caption text-caption">/ day</span></span>
+</div>
+<div class="w-full bg-surface-slate-low h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-primary-container h-full rounded-full" style="width: 71%;"></div>
+</div>
+</div>
+<!-- KPI 4: NET WORTH -->
+<div class="relative overflow-hidden rounded-lg bg-surface-slate-card p-space-lg shadow-md transition-all hover:translate-y-[-2px] hover:shadow-xl">
+<div class="flex items-start justify-between">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted">Total Net Worth</span>
+<div class="font-display-balance text-display-balance text-secondary mt-1 tracking-tight">$20,728.06</div>
+</div>
+<div class="w-10 h-10 rounded-full bg-secondary-container/30 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[22px]">balance</span>
+</div>
+</div>
+<div class="mt-space-md flex items-center justify-between text-caption pt-space-xs">
+<span class="text-text-muted font-caption text-caption">Assets minus liabilities</span>
+<div class="flex items-center gap-1 text-money-positive font-tabular-figure-sm text-tabular-figure-sm">
+<span class="material-symbols-outlined text-[14px]">trending_up</span>
+<span>+4.2% MoM</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-low h-1.5 rounded-full mt-3 overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+</div>
+<!-- Row 2: Asset Multi-line Trend (65%) & Budgets Burn (35%) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-space-lg">
+<!-- Multi-line Asset Chart Card (8 cols / ~66%) -->
+<div class="lg:col-span-8 bg-surface-slate-card rounded-lg p-space-lg shadow-md flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md gap-space-sm">
+<div>
+<h2 class="font-headline-md text-headline-md text-text-primary tracking-tight">Your Asset Accounts</h2>
+<p class="font-caption text-caption text-text-muted">Net balance movement across liquid accounts · Nov 1 – Nov 30, 2026</p>
+</div>
+<button class="self-start sm:self-auto flex items-center gap-1 px-space-sm py-1 rounded-full bg-surface-slate-low text-text-muted hover:text-text-primary hover:bg-surface-slate-high transition-colors font-body-medium text-body-medium" type="button">
+<span>All asset accounts</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<!-- Inline Multi-Line SVG Chart -->
+<div class="relative w-full h-64 mt-space-sm">
+<svg class="w-full h-full overflow-visible" preserveAspectRatio="none" viewBox="0 0 800 240">
+<defs>
+<linearGradient id="cyanGlow" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0bc1e5" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#0bc1e5" stop-opacity="0.0"></stop>
+</linearGradient>
+<linearGradient id="mintGlow" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#4edea3" stop-opacity="0.2"></stop>
+<stop offset="100%" stop-color="#4edea3" stop-opacity="0.0"></stop>
+</linearGradient>
+</defs>
+<!-- Horizontal Background Reference Lines -->
+<line stroke="#243244" stroke-dasharray="4 4" stroke-opacity="0.6" x1="45" x2="790" y1="20" y2="20"></line>
+<text class="font-caption text-[11px]" fill="#94a3b8" x="4" y="24">$17,300</text>
+<line stroke="#243244" stroke-dasharray="4 4" stroke-opacity="0.6" x1="45" x2="790" y1="75" y2="75"></line>
+<text class="font-caption text-[11px]" fill="#94a3b8" x="4" y="79">$12,875</text>
+<line stroke="#243244" stroke-dasharray="4 4" stroke-opacity="0.6" x1="45" x2="790" y1="135" y2="135"></line>
+<text class="font-caption text-[11px]" fill="#94a3b8" x="4" y="139">$8,450</text>
+<line stroke="#243244" stroke-dasharray="4 4" stroke-opacity="0.6" x1="45" x2="790" y1="195" y2="195"></line>
+<text class="font-caption text-[11px]" fill="#94a3b8" x="4" y="199">$4,025</text>
+<line stroke="#243244" stroke-opacity="0.9" x1="45" x2="790" y1="225" y2="225"></line>
+<text class="font-caption text-[11px]" fill="#94a3b8" x="14" y="230">$-400</text>
+<!-- Line 1: High-Yield Savings (Emerald #4edea3) - Steady Growth -->
+<path d="M 50 48 L 120 48 L 195 46 L 270 42 L 345 42 L 420 42 L 495 40 L 570 40 L 645 40 L 720 38 L 780 38" fill="none" stroke="#4edea3" stroke-linecap="round" stroke-width="3"></path>
+<!-- Dots Savings -->
+<circle cx="50" cy="48" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="120" cy="48" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="195" cy="46" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="270" cy="42" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="345" cy="42" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="420" cy="42" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="495" cy="40" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="570" cy="40" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="645" cy="40" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="720" cy="38" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<circle cx="780" cy="38" fill="#141c26" r="4" stroke="#4edea3" stroke-width="2.5"></circle>
+<!-- Line 2: Main Checking (Cyan #0bc1e5) - Dips mid month, recovers on payroll -->
+<path d="M 50 85 L 120 102 L 195 102 L 270 114 L 345 118 L 420 85 L 495 76 L 570 79 L 645 84 L 720 84 L 780 84" fill="none" stroke="#0bc1e5" stroke-linecap="round" stroke-width="3"></path>
+<!-- Dots Checking -->
+<circle cx="50" cy="85" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="120" cy="102" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="195" cy="102" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="270" cy="114" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="345" cy="118" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="420" cy="85" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="495" cy="76" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="570" cy="79" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="645" cy="84" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="720" cy="84" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<circle cx="780" cy="84" fill="#141c26" r="4" stroke="#0bc1e5" stroke-width="2.5"></circle>
+<!-- Line 3: Cash Wallet (Amber #fb923c) - Flat near bottom baseline -->
+<path d="M 50 216 L 120 216 L 195 216 L 270 216 L 345 216 L 420 216 L 495 216 L 570 216 L 645 216 L 720 216 L 780 216" fill="none" stroke="#fb923c" stroke-linecap="round" stroke-width="2.5"></path>
+<circle cx="50" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="120" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="195" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="270" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="345" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="420" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="495" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="570" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="645" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="720" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+<circle cx="780" cy="216" fill="#141c26" r="3.5" stroke="#fb923c" stroke-width="2"></circle>
+</svg>
+</div>
+<!-- Timeline X-Axis Dates -->
+<div class="flex justify-between pl-10 pr-2 pt-space-xs text-text-muted font-caption text-caption border-0">
+<span>11-01</span>
+<span>11-04</span>
+<span>11-07</span>
+<span>11-10</span>
+<span>11-13</span>
+<span>11-16</span>
+<span>11-19</span>
+<span>11-22</span>
+<span>11-25</span>
+<span>11-28</span>
+<span>11-30</span>
+</div>
+</div>
+<!-- Account Summary Badges Footer -->
+<div class="mt-space-md pt-space-md flex flex-wrap items-center gap-space-md bg-surface-slate-low p-space-md rounded">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-money-transfer"></span>
+<span class="font-body-medium text-body-medium text-text-muted">Main Checking:</span>
+<span class="font-tabular-figure text-tabular-figure text-text-primary">$11,955.30</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-primary"></span>
+<span class="font-body-medium text-body-medium text-text-muted">High-Yield Savings:</span>
+<span class="font-tabular-figure text-tabular-figure text-text-primary">$15,400.00</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-full bg-warning"></span>
+<span class="font-body-medium text-body-medium text-text-muted">Cash Wallet:</span>
+<span class="font-tabular-figure text-tabular-figure text-text-primary">$175.75</span>
+</div>
+</div>
+</div>
+<!-- Budgets Card (4 cols / ~34%) -->
+<div class="lg:col-span-4 bg-surface-slate-card rounded-lg p-space-lg shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-mint-accent text-[20px]">pie_chart</span>
+<h2 class="font-headline-md text-headline-md text-text-primary tracking-tight">Budgets</h2>
+</div>
+<button class="font-body-medium text-body-medium text-mint-accent hover:underline flex items-center" type="button">
+            Manage
+          </button>
+</div>
+<div class="space-y-space-md mt-space-xs">
+<!-- Budget Item 1: Housing & Utilities (Critical/High) -->
+<div class="space-y-1">
+<div class="flex justify-between items-baseline text-body-base">
+<span class="font-body-medium text-body-medium text-text-primary truncate">Housing &amp; Utilities</span>
+<div class="flex items-center gap-1 font-tabular-figure-sm text-tabular-figure-sm">
+<span class="text-text-primary">$1,804.20</span>
+<span class="text-text-muted">/ $1,950.00</span>
+<span class="ml-1 text-warning font-label-caps text-label-caps font-semibold">(93%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-low h-2 rounded-full overflow-hidden">
+<div class="bg-warning h-full rounded-full" style="width: 93%;"></div>
+</div>
+</div>
+<!-- Budget Item 2: Groceries -->
+<div class="space-y-1">
+<div class="flex justify-between items-baseline text-body-base">
+<span class="font-body-medium text-body-medium text-text-primary truncate">Groceries</span>
+<div class="flex items-center gap-1 font-tabular-figure-sm text-tabular-figure-sm">
+<span class="text-text-primary">$405.20</span>
+<span class="text-text-muted">/ $600.00</span>
+<span class="ml-1 text-primary font-label-caps text-label-caps font-semibold">(68%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 68%;"></div>
+</div>
+</div>
+<!-- Budget Item 3: Dining & Coffee -->
+<div class="space-y-1">
+<div class="flex justify-between items-baseline text-body-base">
+<span class="font-body-medium text-body-medium text-text-primary truncate">Dining &amp; Coffee</span>
+<div class="flex items-center gap-1 font-tabular-figure-sm text-tabular-figure-sm">
+<span class="text-text-primary">$111.05</span>
+<span class="text-text-muted">/ $250.00</span>
+<span class="ml-1 text-secondary font-label-caps text-label-caps font-semibold">(44%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-low h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 44%;"></div>
+</div>
+</div>
+<!-- Budget Item 4: Transportation -->
+<div class="space-y-1">
+<div class="flex justify-between items-baseline text-body-base">
+<span class="font-body-medium text-body-medium text-text-primary truncate">Transportation</span>
+<div class="flex items-center gap-1 font-tabular-figure-sm text-tabular-figure-sm">
+<span class="text-text-primary">$118.50</span>
+<span class="text-text-muted">/ $220.00</span>
+<span class="ml-1 text-primary font-label-caps text-label-caps font-semibold">(54%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-low h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 54%;"></div>
+</div>
+</div>
+<!-- Budget Item 5: Subscriptions -->
+<div class="space-y-1">
+<div class="flex justify-between items-baseline text-body-base">
+<span class="font-body-medium text-body-medium text-text-primary truncate">Subscriptions</span>
+<div class="flex items-center gap-1 font-tabular-figure-sm text-tabular-figure-sm">
+<span class="text-text-muted">$0.00</span>
+<span class="text-text-muted">/ $100.00</span>
+<span class="ml-1 text-text-muted font-label-caps text-label-caps font-semibold">(0%)</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-low h-2 rounded-full overflow-hidden">
+<div class="bg-surface-slate-high h-full rounded-full" style="width: 0%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-lg p-space-sm rounded bg-surface-slate-low flex items-center justify-between">
+<span class="font-caption text-caption text-text-muted">Total Budget Allocated</span>
+<span class="font-tabular-figure text-tabular-figure text-text-primary">$2,438.95 <span class="text-text-muted font-caption text-caption">of $3,120.00</span></span>
+</div>
+</div>
+</div>
+<!-- Row 3: Subscriptions & Bills (50%) + Piggy Banks (50%) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Subscriptions & Bills Card -->
+<div class="bg-surface-slate-card rounded-lg p-space-lg shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-warning text-[20px]">receipt_long</span>
+<h2 class="font-headline-md text-headline-md text-text-primary tracking-tight">Subscriptions &amp; Bills</h2>
+</div>
+<button class="flex items-center gap-1 px-space-sm py-1 rounded-full bg-surface-slate-low text-text-muted hover:text-text-primary hover:bg-surface-slate-high transition-colors font-body-medium text-body-medium" type="button">
+<span>All bills</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left">
+<thead>
+<tr class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted border-0">
+<th class="py-space-xs font-semibold">Bill Details</th>
+<th class="py-space-xs font-semibold">Expected</th>
+<th class="py-space-xs font-semibold text-right">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y-0 space-y-2">
+<tr class="hover:bg-surface-slate-high/50 transition-colors rounded">
+<td class="py-space-sm">
+<div class="font-body-medium text-body-medium text-text-primary">Cloud &amp; Media Bundle</div>
+<span class="font-caption text-caption text-text-muted">Monthly · Due Nov 28</span>
+</td>
+<td class="py-space-sm font-tabular-figure-sm text-tabular-figure-sm text-text-primary">
+                  $30.00 – $55.00
+                </td>
+<td class="py-space-sm text-right">
+<span class="inline-flex items-center px-space-sm py-0.5 rounded-full bg-warning/15 text-warning font-label-caps text-label-caps font-semibold">
+                    Expected
+                  </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/50 transition-colors rounded">
+<td class="py-space-sm">
+<div class="font-body-medium text-body-medium text-text-primary">Electric &amp; Fiber Internet</div>
+<span class="font-caption text-caption text-text-muted">Monthly · Paid Nov 18</span>
+</td>
+<td class="py-space-sm font-tabular-figure-sm text-tabular-figure-sm text-text-muted">
+                  $120.00 – $185.00
+                </td>
+<td class="py-space-sm text-right">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary/15 text-primary font-label-caps text-label-caps font-semibold">
+<span class="material-symbols-outlined text-[12px]">check</span> Paid ($154.20)
+                  </span>
+</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/50 transition-colors rounded">
+<td class="py-space-sm">
+<div class="font-body-medium text-body-medium text-text-primary">Monthly Apartment Rent</div>
+<span class="font-caption text-caption text-text-muted">Monthly · Paid Nov 01</span>
+</td>
+<td class="py-space-sm font-tabular-figure-sm text-tabular-figure-sm text-text-muted">
+                  $1,600.00 – $1,700.00
+                </td>
+<td class="py-space-sm text-right">
+<span class="inline-flex items-center gap-1 px-space-sm py-0.5 rounded-full bg-primary/15 text-primary font-label-caps text-label-caps font-semibold">
+<span class="material-symbols-outlined text-[12px]">check</span> Paid ($1,650.00)
+                  </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-caption text-text-muted">
+<span>3 scheduled items for this period</span>
+<span class="text-text-primary font-body-medium text-body-medium">97.6% settled</span>
+</div>
+</div>
+<!-- Piggy Banks (Financial Goals) Card -->
+<div class="bg-surface-slate-card rounded-lg p-space-lg shadow-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">savings</span>
+<h2 class="font-headline-md text-headline-md text-text-primary tracking-tight">Piggy Banks (Goals)</h2>
+</div>
+<button class="font-body-medium text-body-medium text-mint-accent hover:underline" type="button">
+            Manage
+          </button>
+</div>
+<div class="space-y-space-md">
+<!-- Piggy Bank 1: Emergency Reserve -->
+<div class="p-space-sm rounded bg-surface-slate-low space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-body-medium text-body-medium text-text-primary">Emergency Reserve (6 Months)</span>
+<div class="font-caption text-caption text-text-muted">Targeted in High-Yield Savings</div>
+</div>
+<div class="font-tabular-figure-sm text-tabular-figure-sm text-right">
+<span class="text-text-primary">$11,200.00</span>
+<span class="text-text-muted">/ $15,000.00</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 74.6%;"></div>
+</div>
+</div>
+<!-- Piggy Bank 2: Japan Autumn Trip -->
+<div class="p-space-sm rounded bg-surface-slate-low space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-body-medium text-body-medium text-text-primary">Japan Autumn Trip</span>
+<div class="font-caption text-caption text-text-muted">Targeted in High-Yield Savings</div>
+</div>
+<div class="font-tabular-figure-sm text-tabular-figure-sm text-right">
+<span class="text-text-primary">$2,150.00</span>
+<span class="text-text-muted">/ $3,500.00</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-high h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 61.4%;"></div>
+</div>
+</div>
+<!-- Piggy Bank 3: Workstation Upgrade -->
+<div class="p-space-sm rounded bg-surface-slate-low space-y-2">
+<div class="flex justify-between items-start">
+<div>
+<span class="font-body-medium text-body-medium text-text-primary">Workstation Upgrade</span>
+<div class="font-caption text-caption text-text-muted">Targeted in Main Checking</div>
+</div>
+<div class="font-tabular-figure-sm text-tabular-figure-sm text-right">
+<span class="text-text-primary">$650.00</span>
+<span class="text-text-muted">/ $1,800.00</span>
+</div>
+</div>
+<div class="w-full bg-surface-slate-high h-2 rounded-full overflow-hidden">
+<div class="bg-warning h-full rounded-full" style="width: 36.1%;"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-space-md pt-space-sm flex items-center justify-between text-caption text-text-muted">
+<span>Combined Goals Target: $20,300.00</span>
+<span class="text-primary font-tabular-figure-sm text-tabular-figure-sm font-semibold">68.9% funded</span>
+</div>
+</div>
+</div>
+<!-- Row 4: Account Sub-Ledgers Split (50% / 50%) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-space-lg">
+<!-- Ledger Card 1: Main Checking -->
+<div class="bg-surface-slate-card rounded-lg p-space-lg shadow-md flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md border-b-0 gap-space-xs">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-money-transfer"></span>
+<h3 class="font-title-card text-title-card text-text-primary">Main Checking</h3>
+</div>
+<span class="font-caption text-caption text-text-muted">US89CHKG0010482910</span>
+</div>
+<div class="font-display-balance-mobile text-display-balance-mobile text-text-primary tracking-tight">
+            $11,955.30
+          </div>
+</div>
+<div class="overflow-x-auto mt-space-sm">
+<table class="w-full text-left">
+<thead>
+<tr class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted">
+<th class="py-space-xs">Date</th>
+<th class="py-space-xs">Description</th>
+<th class="py-space-xs text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="space-y-1">
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-11-24</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Whole Foods Market</div>
+<span class="font-caption text-caption text-text-muted">Groceries</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-negative">-$64.20</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-11-20</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Monthly Apartment Rent</div>
+<span class="font-caption text-caption text-text-muted">Housing</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-negative">-$1,650.00</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-11-20</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Auto Loan Principal</div>
+<span class="font-caption text-caption text-text-muted">Liabilities</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-negative">-$385.00</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-11-15</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Acme Corp Payroll</div>
+<span class="font-caption text-caption text-text-muted">Direct Deposit</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-positive">+$3,375.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex justify-end">
+<a class="font-body-medium text-body-medium text-mint-accent hover:underline flex items-center gap-1" href="#">
+<span>View checking ledger</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+<!-- Ledger Card 2: High-Yield Savings -->
+<div class="bg-surface-slate-card rounded-lg p-space-lg shadow-md flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center justify-between pb-space-md border-b-0 gap-space-xs">
+<div>
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 rounded-full bg-primary"></span>
+<h3 class="font-title-card text-title-card text-text-primary">High-Yield Savings</h3>
+</div>
+<span class="font-caption text-caption text-text-muted">US42SAVN0020994120</span>
+</div>
+<div class="font-display-balance-mobile text-display-balance-mobile text-text-primary tracking-tight">
+            $15,400.00
+          </div>
+</div>
+<div class="overflow-x-auto mt-space-sm">
+<table class="w-full text-left">
+<thead>
+<tr class="font-label-caps text-label-caps uppercase tracking-wider text-text-muted">
+<th class="py-space-xs">Date</th>
+<th class="py-space-xs">Description</th>
+<th class="py-space-xs text-right">Amount</th>
+</tr>
+</thead>
+<tbody class="space-y-1">
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-11-15</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Auto Savings Transfer</div>
+<span class="font-caption text-caption text-text-muted">Transferred from Checking</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-positive">+$250.00</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-11-01</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Monthly Interest Yield</div>
+<span class="font-caption text-caption text-text-muted">APY 4.25% Net Yield</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-positive">+$41.25</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-10-15</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Emergency Fund Contribution</div>
+<span class="font-caption text-caption text-text-muted">Reserve Transfer</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-positive">+$500.00</td>
+</tr>
+<tr class="hover:bg-surface-slate-high/40 transition-colors rounded">
+<td class="py-space-xs font-caption text-caption text-text-muted">2026-10-01</td>
+<td class="py-space-xs">
+<div class="font-body-medium text-body-medium text-text-primary">Monthly Interest Yield</div>
+<span class="font-caption text-caption text-text-muted">APY 4.25% Net Yield</span>
+</td>
+<td class="py-space-xs text-right font-tabular-figure text-tabular-figure text-money-positive">+$39.80</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="mt-space-md pt-space-xs flex justify-end">
+<a class="font-body-medium text-body-medium text-mint-accent hover:underline flex items-center gap-1" href="#">
+<span>View savings ledger</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+</div></main></div>
+
+
+
+<div class="fixed bottom-6 right-6 z-50 flex items-center gap-3 flex-row-reverse group select-none pointer-events-auto" style="bottom: 24px; right: 24px;"><button type="button" aria-label="Open Firefly Copilot" class="relative flex items-center justify-center rounded-full bg-surface-obsidian text-mint-accent shadow-[0_0_32px_rgba(78,222,163,0.55)] hover:shadow-[0_0_48px_rgba(78,222,163,0.75)] border-2 border-primary/40 hover:border-primary transition-all duration-300 transform hover:scale-105 active:scale-95 cursor-pointer outline-none" style="width: 72px; height: 72px;"><span class="absolute inset-0 rounded-full bg-gradient-to-tr from-primary/30 via-transparent to-mint-accent/20 opacity-80 group-hover:opacity-100 transition-opacity"></span><span class="absolute -inset-1.5 rounded-full bg-primary/25 blur-md opacity-60 group-hover:opacity-90 transition-opacity animate-pulse"></span><span class="relative flex items-center justify-center rounded-full bg-surface-slate-card/90 border border-outline-subtle group-hover:border-primary/60 shadow-inner" style="width: 52px; height: 52px;"><span class="material-symbols-outlined text-primary group-hover:text-mint-accent transition-colors" style="font-size: 32px;">auto_awesome</span></span><span class="absolute top-1.5 right-1.5 flex h-3.5 w-3.5"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-primary opacity-80"></span><span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-primary border-2 border-surface-obsidian"></span></span></button><div class="flex items-center gap-2.5 px-4 py-2 rounded-full bg-surface-slate-card/95 border border-outline-subtle backdrop-blur-md shadow-xl opacity-95 group-hover:opacity-100 group-hover:-translate-x-1.5 transition-all duration-200"><div class="w-2.5 h-2.5 rounded-full bg-money-positive animate-pulse shadow-[0_0_8px_rgba(107,196,39,0.8)]"></div><span class="font-body-medium text-text-primary font-semibold tracking-tight whitespace-nowrap text-[15px]">Firefly Copilot</span><span class="px-2 py-0.5 rounded bg-surface-slate-high text-[12px] font-semibold text-text-primary border border-outline-subtle">⌘K</span></div></div></body></html>

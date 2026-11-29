@@ -1,0 +1,366 @@
+<%- include('partials/header') %>
+
+<%
+  const balanceVal = Number(summaryBoxes.balance.monetary_value || 0);
+  const earnedVal = Math.abs(Number(summaryBoxes.earned.monetary_value || 0));
+  const spentVal = Math.abs(Number(summaryBoxes.spent.monetary_value || 0));
+  const totalFlow = earnedVal + spentVal || 1;
+  const earnedPct = Math.round((earnedVal / totalFlow) * 100);
+  const spentPct = Math.max(0, 100 - earnedPct);
+
+  const billsPaidVal = Math.abs(Number(summaryBoxes.billsPaid.monetary_value || 0));
+  const billsUnpaidVal = Math.abs(Number(summaryBoxes.billsUnpaid.monetary_value || 0));
+  const billsTotalVal = billsPaidVal + billsUnpaidVal;
+  const billsSettledCount = bills.filter(function(b) { return b.status && b.status.paid; }).length;
+  const billsSettledPct = billsTotalVal > 0 ? Math.min(100, Math.round((billsPaidVal / billsTotalVal) * 1000) / 10) : 100;
+
+  const totalBudgetAllocated = budgets.reduce(function(acc, b) { return acc + Number(b.limitAmount || 0); }, 0);
+  const totalBudgetSpent = budgets.reduce(function(acc, b) { return acc + Number(b.spent || 0); }, 0);
+  const leftVal = Number(summaryBoxes.leftToSpend.monetary_value || 0);
+  const leftPct = totalBudgetAllocated > 0
+    ? Math.max(0, Math.min(100, Math.round(((totalBudgetAllocated - totalBudgetSpent) / totalBudgetAllocated) * 100)))
+    : (leftVal >= 0 ? 100 : 0);
+  const ringCircumference = 113.1;
+  const ringDashOffset = (ringCircumference * (1 - leftPct / 100)).toFixed(1);
+
+  const pbTotalSaved = piggyBanks.reduce(function(acc, pb) { return acc + Number(pb.currentAmount || 0); }, 0);
+  const pbTotalTarget = piggyBanks.reduce(function(acc, pb) { return acc + Number(pb.targetAmount || 0); }, 0);
+  const pbFundedPct = pbTotalTarget > 0 ? Math.min(100, Math.round((pbTotalSaved / pbTotalTarget) * 1000) / 10) : 0;
+
+  const accountDots = ['#0bc1e5', '#4edea3', '#fb923c', '#90cfef', '#6f60ea', '#b347be'];
+%>
+
+<div class="page-header">
+  <div>
+    <div class="page-header-title-row">
+      <h1>Financial Overview</h1>
+      <span class="live-pill">Live Ledger</span>
+    </div>
+    <p class="page-subtitle">Welcome back &middot; <%= range.start %> to <%= range.end %></p>
+  </div>
+  <div class="page-header-actions">
+    <a href="/accounts/asset" class="btn btn-default">
+      <span class="material-symbols-outlined" style="font-size:18px;">account_balance_wallet</span>
+      <span>Manage Accounts</span>
+    </a>
+    <a href="/transactions?new=1" class="btn btn-success">
+      <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span>
+      <span>Record Transaction</span>
+    </a>
+  </div>
+</div>
+
+<!-- 4 Velvety Obsidian Mint KPI Tiles -->
+<div class="kpi-grid">
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text">In + Out (Net Cashflow)</div>
+        <div class="info-box-number <%= balanceVal >= 0 ? 'text-success' : 'text-danger' %>">
+          <%= balanceVal > 0 ? '+' : '' %><%= summaryBoxes.balance.value_parsed %>
+        </div>
+      </div>
+      <div class="info-box-icon bg-green">
+        <span class="material-symbols-outlined">swap_vert</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row mono">
+        <span class="text-success">&uarr; +<%= summaryBoxes.earned.value_parsed %> in</span>
+        <span class="text-danger">&darr; -<%= summaryBoxes.spent.value_parsed %> out</span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill pos" style="width:<%= earnedPct %>%"></div>
+        <div class="kpi-bar-fill neg" style="width:<%= spentPct %>%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text">Subscriptions (Paid / Unpaid)</div>
+        <div class="info-box-number"><%= summaryBoxes.billsPaid.value_parsed %></div>
+      </div>
+      <div class="info-box-icon bg-orange">
+        <span class="material-symbols-outlined">calendar_today</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row">
+        <span>Settled: <%= billsSettledCount %> of <%= bills.length %></span>
+        <span class="badge badge-unpaid mono">Unpaid: <%= summaryBoxes.billsUnpaid.value_parsed %></span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill warn" style="width:<%= billsSettledPct %>%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text"><%= summaryBoxes.leftToSpend.title %></div>
+        <div class="info-box-number <%= leftVal >= 0 ? 'text-mint' : 'text-danger' %>">
+          <%= summaryBoxes.leftToSpend.value_parsed %>
+        </div>
+      </div>
+      <div class="kpi-ring-wrap" title="<%= leftPct %>% of budgeted limit remaining">
+        <svg viewBox="0 0 44 44" aria-hidden="true">
+          <circle cx="22" cy="22" r="18" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="4" />
+          <circle cx="22" cy="22" r="18" fill="none" stroke="<%= leftVal >= 0 ? '#4edea3' : '#f87171' %>" stroke-width="4" stroke-linecap="round" stroke-dasharray="<%= ringCircumference %>" stroke-dashoffset="<%= ringDashOffset %>" />
+        </svg>
+        <span class="kpi-ring-label" style="<%= leftVal < 0 ? 'color:#f87171;' : '' %>"><%= leftPct %>%</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row">
+        <span>Safe daily pacing</span>
+        <span class="mono" style="color:var(--ff-text);font-weight:600;"><%= summaryBoxes.leftToSpend.sub_title %></span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill" style="width:<%= leftPct %>%;<%= leftVal < 0 ? 'background:var(--ff-danger);' : '' %>"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <div class="kpi-top">
+      <div class="kpi-meta">
+        <div class="info-box-text"><%= summaryBoxes.netWorth.title %></div>
+        <div class="info-box-number text-secondary"><%= summaryBoxes.netWorth.value_parsed %></div>
+      </div>
+      <div class="info-box-icon bg-blue">
+        <span class="material-symbols-outlined">balance</span>
+      </div>
+    </div>
+    <div class="kpi-foot">
+      <div class="kpi-foot-row">
+        <span>Assets minus liabilities</span>
+        <span class="mono text-secondary"><%= assetAccounts.length %> asset accts</span>
+      </div>
+      <div class="kpi-bar-track">
+        <div class="kpi-bar-fill sec" style="width:76%"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Row 2: Asset Balance Chart + Budgets Overview -->
+<div class="grid-2">
+  <div class="box box-primary">
+    <div class="box-header">
+      <div>
+        <h3 class="box-title">Your Asset Accounts</h3>
+        <div class="box-sub">Net balance movement across liquid accounts &middot; <%= range.label %></div>
+      </div>
+      <a href="/accounts/asset" class="btn btn-xs btn-default">
+        <span>All asset accounts</span>
+        <span class="material-symbols-outlined" style="font-size:15px;">chevron_right</span>
+      </a>
+    </div>
+    <div class="box-body">
+      <div id="accountBalanceChart" class="chart-box" data-chart="<%= JSON.stringify(chartData) %>"></div>
+    </div>
+  </div>
+
+  <div class="box box-success">
+    <div class="box-header">
+      <div class="box-header-title">
+        <span class="material-symbols-outlined text-mint" style="font-size:20px;">pie_chart</span>
+        <h3 class="box-title">Budgets</h3>
+      </div>
+      <a href="/budgets" class="btn btn-xs btn-default">Manage</a>
+    </div>
+    <div class="box-body">
+      <% if (budgets.length === 0) { %>
+        <p class="text-muted">No active budgets yet.</p>
+      <% } else { %>
+        <% budgets.forEach(function(b) {
+          const barClass = b.pct > 100 ? 'red' : (b.pct > 80 ? 'yellow' : 'green');
+          const pctColor = b.pct > 100 ? 'text-danger' : (b.pct > 80 ? 'text-warning' : 'text-mint');
+        %>
+          <div class="budget-row">
+            <div class="budget-row-head">
+              <a href="/transactions?budgetId=<%= b.id %>"><strong><%= b.name %></strong></a>
+              <span class="mono" style="font-size:12.5px;white-space:nowrap;">
+                <%= formatMoney(b.spent) %> <span class="text-muted">/ <%= formatMoney(b.limitAmount) %></span>
+                <span class="<%= pctColor %>" style="margin-left:3px;font-weight:700;">(<%= b.pct %>%)</span>
+              </span>
+            </div>
+            <div class="progress">
+              <div class="progress-bar <%= barClass %>" style="width:<%= Math.min(100, b.pct) %>%"></div>
+            </div>
+          </div>
+        <% }); %>
+      <% } %>
+    </div>
+    <% if (budgets.length > 0) { %>
+      <div class="box-footer-strip">
+        <span>Total Budget Allocated</span>
+        <span class="mono" style="color:var(--ff-text);font-weight:700;">
+          <%= formatMoney(totalBudgetSpent) %> <span class="text-muted" style="font-weight:400;">of <%= formatMoney(totalBudgetAllocated) %></span>
+        </span>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Row 3: Subscriptions & Bills + Piggy Banks -->
+<div class="grid-equal">
+  <div class="box box-warning">
+    <div class="box-header">
+      <div class="box-header-title">
+        <span class="material-symbols-outlined text-warning" style="font-size:20px;">receipt_long</span>
+        <h3 class="box-title">Subscriptions &amp; Bills</h3>
+      </div>
+      <a href="/bills" class="btn btn-xs btn-default">
+        <span>All bills</span>
+        <span class="material-symbols-outlined" style="font-size:15px;">chevron_right</span>
+      </a>
+    </div>
+    <div class="box-body no-padding">
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Bill Details</th>
+              <th>Expected</th>
+              <th class="text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% bills.forEach(function(bill) { %>
+              <tr>
+                <td>
+                  <strong><%= bill.name %></strong>
+                  <div class="text-muted" style="font-size:12px;"><%= bill.repeatFreq %></div>
+                </td>
+                <td class="mono" style="white-space:nowrap;"><%= formatMoney(bill.amountMin) %> &ndash; <%= formatMoney(bill.amountMax) %></td>
+                <td class="text-right">
+                  <% if (bill.status.paid) { %>
+                    <span class="badge badge-paid mono">&#10003; Paid (<%= formatMoney(bill.status.paidAmount) %>)</span>
+                  <% } else { %>
+                    <span class="badge badge-unpaid">Expected</span>
+                  <% } %>
+                </td>
+              </tr>
+            <% }); %>
+            <% if (bills.length === 0) { %>
+              <tr><td colspan="3" class="text-muted text-center">No active subscriptions.</td></tr>
+            <% } %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <% if (bills.length > 0) { %>
+      <div class="box-footer-strip" style="margin-top:14px;">
+        <span><%= bills.length %> scheduled items for this period</span>
+        <span class="mono" style="color:var(--ff-text);font-weight:700;"><%= billsSettledPct %>% settled</span>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="box box-info">
+    <div class="box-header">
+      <div class="box-header-title">
+        <span class="material-symbols-outlined text-secondary" style="font-size:20px;">savings</span>
+        <h3 class="box-title">Piggy Banks (Goals)</h3>
+      </div>
+      <a href="/piggy-banks" class="btn btn-xs btn-default">Manage</a>
+    </div>
+    <div class="box-body">
+      <% piggyBanks.forEach(function(pb, pbIdx) {
+        const pbBarClass = pb.pct >= 100 ? 'green' : (pbIdx % 3 === 0 ? 'green' : (pbIdx % 3 === 1 ? '' : 'yellow'));
+      %>
+        <div class="piggy-tile">
+          <div class="budget-row-head" style="margin-bottom:4px;">
+            <strong><%= pb.name %></strong>
+            <span class="mono" style="font-size:12.5px;white-space:nowrap;">
+              <%= formatMoney(pb.currentAmount) %> <span class="text-muted">/ <%= formatMoney(pb.targetAmount) %></span>
+            </span>
+          </div>
+          <div class="text-muted" style="font-size:12px;margin-bottom:9px;">Targeted in <%= pb.accountName %></div>
+          <div class="progress">
+            <div class="progress-bar <%= pbBarClass %>" style="width:<%= Math.min(100, pb.pct) %>%"></div>
+          </div>
+        </div>
+      <% }); %>
+      <% if (piggyBanks.length === 0) { %>
+        <p class="text-muted">No piggy banks configured.</p>
+      <% } %>
+    </div>
+    <% if (piggyBanks.length > 0) { %>
+      <div class="box-footer-strip">
+        <span>Combined Goals Target: <strong class="mono" style="color:var(--ff-text);"><%= formatMoney(pbTotalTarget) %></strong></span>
+        <span class="mono text-mint" style="font-weight:700;"><%= pbFundedPct %>% funded</span>
+      </div>
+    <% } %>
+  </div>
+</div>
+
+<!-- Row 4: Account Sub-Ledgers -->
+<div class="grid-equal">
+  <% assetAccounts.forEach(function(acc, idx) {
+    const dotColor = accountDots[idx % accountDots.length];
+  %>
+    <div class="box box-primary">
+      <div class="box-header">
+        <div>
+          <div class="box-header-title">
+            <span class="legend-dot" style="background:<%= dotColor %>;"></span>
+            <h3 class="box-title"><%= acc.name %></h3>
+          </div>
+          <div class="box-sub mono"><%= acc.iban || acc.accountNumber || acc.type %></div>
+        </div>
+        <div class="mono" style="font-size:20px;font-weight:700;color:var(--ff-text);letter-spacing:-0.02em;">
+          <%= formatMoney(acc.balance) %>
+        </div>
+      </div>
+      <div class="box-body no-padding">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th class="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              <% acc.recentTransactions.forEach(function(tx) {
+                const isIncoming = tx.destinationAccountId === acc.id;
+              %>
+                <tr>
+                  <td class="mono text-muted" style="white-space:nowrap;"><%= tx.date %></td>
+                  <td>
+                    <div><strong><%= tx.description %></strong></div>
+                    <small class="text-muted">
+                      <%= isIncoming ? 'From ' + tx.sourceName : 'To ' + tx.destinationName %>
+                      <% if (tx.budgetName) { %> &middot; <%= tx.budgetName %><% } %>
+                    </small>
+                  </td>
+                  <td class="text-right mono <%= isIncoming ? 'text-success' : 'text-danger' %>" style="white-space:nowrap;font-weight:700;">
+                    <%= isIncoming ? '+' : '-' %><%= formatMoney(tx.amount) %>
+                  </td>
+                </tr>
+              <% }); %>
+              <% if (acc.recentTransactions.length === 0) { %>
+                <tr><td colspan="3" class="text-muted text-center">No transactions in <%= range.label %>.</td></tr>
+              <% } %>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="box-footer-strip" style="margin-top:12px;">
+        <span><%= acc.recentTransactions.length %> recent entries</span>
+        <a href="/transactions?accountId=<%= acc.id %>&scope=all" style="display:inline-flex;align-items:center;gap:4px;font-weight:600;">
+          <span>View ledger</span>
+          <span class="material-symbols-outlined" style="font-size:15px;">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  <% }); %>
+</div>
+
+<%- include('partials/footer') %>

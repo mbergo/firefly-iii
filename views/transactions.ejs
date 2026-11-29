@@ -1,0 +1,217 @@
+<%- include('partials/header') %>
+
+<div class="page-header">
+  <div>
+    <h1>Transactions</h1>
+    <p class="page-subtitle"><%= showAllDates ? 'Showing all dates across your ledger' : 'Filtered period: ' + range.label %></p>
+  </div>
+  <div class="page-header-actions">
+    <button type="button" class="btn btn-success" data-open-modal="createTxModal">
+      <span class="material-symbols-outlined" style="font-size:18px;">add_circle</span>
+      <span>New Transaction</span>
+    </button>
+  </div>
+</div>
+
+<div class="tabs">
+  <a href="/transactions<%= showAllDates ? '?scope=all' : '' %>" class="<%= typeSlug === 'all' ? 'active' : '' %>">All</a>
+  <a href="/transactions/withdrawals<%= showAllDates ? '?scope=all' : '' %>" class="<%= typeSlug === 'withdrawals' ? 'active' : '' %>">Expenses (Withdrawals)</a>
+  <a href="/transactions/deposits<%= showAllDates ? '?scope=all' : '' %>" class="<%= typeSlug === 'deposits' ? 'active' : '' %>">Revenue (Deposits)</a>
+  <a href="/transactions/transfers<%= showAllDates ? '?scope=all' : '' %>" class="<%= typeSlug === 'transfers' ? 'active' : '' %>">Transfers</a>
+</div>
+
+<div class="box box-primary">
+  <div class="box-header">
+    <form method="GET" action="/transactions<%= typeSlug !== 'all' ? '/' + typeSlug : '' %>" class="inline-form" style="flex-wrap:wrap;">
+      <input name="q" value="<%= q %>" class="form-control" style="width:250px;" placeholder="Search description, account, tag..." />
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--ff-text-variant);cursor:pointer;">
+        <input type="checkbox" name="scope" value="all" <%= showAllDates ? 'checked' : '' %> /> All dates
+      </label>
+      <button type="submit" class="btn btn-sm btn-primary">Filter</button>
+      <% if (q || showAllDates) { %>
+        <a href="/transactions" class="btn btn-sm btn-default">Reset</a>
+      <% } %>
+    </form>
+    <div class="mono" style="font-size:13px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+      <span class="text-success" style="font-weight:700;">In: +<%= formatMoney(sumDeposits) %></span>
+      <span class="text-danger" style="font-weight:700;">Out: -<%= formatMoney(sumWithdrawals) %></span>
+    </div>
+  </div>
+
+  <div class="box-body no-padding">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Description</th>
+            <th>Type</th>
+            <th>From &rarr; To</th>
+            <th>Budget / Category</th>
+            <th class="text-right">Amount</th>
+            <th class="text-center">Reconciled</th>
+            <th class="text-right">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% transactions.forEach(function(tx) {
+            const badgeClass = tx.type === 'Deposit' ? 'badge-deposit' : (tx.type === 'Transfer' ? 'badge-transfer' : 'badge-withdrawal');
+            const amountClass = tx.type === 'Deposit' ? 'text-success' : (tx.type === 'Transfer' ? 'text-info' : 'text-danger');
+            const prefix = tx.type === 'Deposit' ? '+' : (tx.type === 'Withdrawal' ? '-' : '');
+          %>
+            <tr>
+              <td class="mono text-muted" style="white-space:nowrap;"><%= tx.date %></td>
+              <td>
+                <strong><%= tx.description %></strong>
+                <% if (tx.tags && tx.tags.length) { %>
+                  <div style="margin-top:4px;">
+                    <% tx.tags.forEach(function(tag) { %>
+                      <span class="tag-chip">#<%= tag %></span>
+                    <% }); %>
+                  </div>
+                <% } %>
+                <% if (tx.billName) { %>
+                  <div class="text-muted" style="font-size:11.5px;margin-top:2px;">Bill: <%= tx.billName %></div>
+                <% } %>
+              </td>
+              <td><span class="badge <%= badgeClass %>"><%= tx.type %></span></td>
+              <td>
+                <span><%= tx.sourceName %></span>
+                <span class="text-muted">&rarr;</span>
+                <span><%= tx.destinationName %></span>
+              </td>
+              <td>
+                <% if (tx.budgetName) { %>
+                  <div><strong><%= tx.budgetName %></strong></div>
+                <% } %>
+                <% if (tx.categoryName) { %>
+                  <div style="font-size:12px;color:var(--ff-text-variant);display:inline-flex;align-items:center;gap:6px;">
+                    <span class="legend-dot" style="background:<%= tx.categoryColor %>;"></span>
+                    <span><%= tx.categoryName %></span>
+                  </div>
+                <% } %>
+                <% if (!tx.budgetName && !tx.categoryName) { %>
+                  <span class="text-muted">&mdash;</span>
+                <% } %>
+              </td>
+              <td class="text-right mono <%= amountClass %>" style="font-weight:700;white-space:nowrap;">
+                <%= prefix %><%= formatMoney(tx.amount) %>
+              </td>
+              <td class="text-center">
+                <form method="POST" action="/transactions/<%= tx.id %>/reconcile" style="display:inline;">
+                  <button type="submit" class="btn btn-xs <%= tx.reconciled ? 'btn-success' : 'btn-default' %>" title="Toggle reconciled">
+                    <span class="material-symbols-outlined" style="font-size:15px;"><%= tx.reconciled ? 'check_circle' : 'radio_button_unchecked' %></span>
+                  </button>
+                </form>
+              </td>
+              <td class="text-right">
+                <form method="POST" action="/transactions/<%= tx.id %>/delete" style="display:inline;">
+                  <button type="submit" class="btn btn-xs btn-danger">Delete</button>
+                </form>
+              </td>
+            </tr>
+          <% }); %>
+          <% if (transactions.length === 0) { %>
+            <tr><td colspan="8" class="text-center text-muted">No transactions match the current filter.</td></tr>
+          <% } %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- Create Transaction Modal -->
+<div id="createTxModal" class="modal-backdrop">
+  <div class="modal-card">
+    <div class="modal-header">
+      <h3>Record New Transaction</h3>
+      <button type="button" class="modal-close" data-close-modal>&times;</button>
+    </div>
+    <form method="POST" action="/transactions/create">
+      <div class="modal-body">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="txType">Transaction Type</label>
+            <select id="txType" name="type" class="form-control">
+              <option value="Withdrawal">Withdrawal (Expense)</option>
+              <option value="Deposit">Deposit (Income)</option>
+              <option value="Transfer">Transfer</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="txDate">Date</label>
+            <input id="txDate" name="date" type="date" value="<%= todayIso %>" class="form-control" required />
+          </div>
+          <div class="form-group full">
+            <label for="txDesc">Description *</label>
+            <input id="txDesc" name="description" class="form-control" required placeholder="e.g., Weekly Supermarket Run" />
+          </div>
+          <div class="form-group">
+            <label for="txAmount">Amount (<%= currency.symbol %>) *</label>
+            <input id="txAmount" name="amount" type="number" step="0.01" min="0.01" class="form-control" required placeholder="0.00" />
+          </div>
+          <div class="form-group">
+            <label for="txTags">Tags (comma separated)</label>
+            <input id="txTags" name="tags" class="form-control" placeholder="groceries, weekly" />
+          </div>
+          <div class="form-group">
+            <label for="txSource">Source Account *</label>
+            <select id="txSource" name="sourceAccountId" class="form-control" required>
+              <% allAccounts.forEach(function(acc) { %>
+                <option value="<%= acc.id %>">[<%= acc.type.replace(' account', '') %>] <%= acc.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="txDest">Destination Account *</label>
+            <select id="txDest" name="destinationAccountId" class="form-control" required>
+              <% allAccounts.forEach(function(acc, idx) { %>
+                <option value="<%= acc.id %>" <%= idx === 7 ? 'selected' : '' %>>[<%= acc.type.replace(' account', '') %>] <%= acc.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="txBudget">Budget (optional)</label>
+            <select id="txBudget" name="budgetId" class="form-control">
+              <option value="">None</option>
+              <% budgets.forEach(function(b) { %>
+                <option value="<%= b.id %>"><%= b.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="txCategory">Category (optional)</label>
+            <select id="txCategory" name="categoryId" class="form-control">
+              <option value="">None</option>
+              <% categories.forEach(function(c) { %>
+                <option value="<%= c.id %>"><%= c.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          <div class="form-group full">
+            <label for="txBill">Subscription / Bill (auto-matched if empty)</label>
+            <select id="txBill" name="billId" class="form-control">
+              <option value="">Auto-detect</option>
+              <% bills.forEach(function(bill) { %>
+                <option value="<%= bill.id %>"><%= bill.name %></option>
+              <% }); %>
+            </select>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-default" data-close-modal>Cancel</button>
+        <button type="submit" class="btn btn-success">Store Transaction</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<script>
+  if (new URLSearchParams(window.location.search).get('new') === '1') {
+    var m = document.getElementById('createTxModal');
+    if (m) m.classList.add('open');
+  }
+</script>
+
+<%- include('partials/footer') %>

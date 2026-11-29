@@ -1,0 +1,10 @@
+{
+  "name": "Firefly III",
+  "description": "Personal finance manager migrated from PHP/Laravel to Node.js, Express, and EJS, with an interactive AI assistant.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,16 +1,27 @@
 {
-    "scripts": {
-        "postinstall": "patch-package --error-on-fail"
-    },
-    "workspaces": [
-        "resources/assets/v3"
-    ],
-    "allowScripts": {
-        "@parcel/watcher@2.6.0": true
-    },
-    "devDependencies": {
-        "patch-package": "^8.0.1",
-        "vite": "^8.3.4",
-        "vite-plugin-full-reload": "^1.2.0"
-    }
+  "name": "firefly-iii",
+  "version": "6.2.0-node",
+  "private": true,
+  "description": "Firefly III personal finance manager (migrated from PHP/Laravel to Node.js + Express + EJS)",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@google/genai": "^3.6.1",
+    "@types/ws": "^8.18.2",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "ws": "^8.23.1"
+  },
+  "devDependencies": {
+    "@types/ejs": "^3.1.5",
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
 }
