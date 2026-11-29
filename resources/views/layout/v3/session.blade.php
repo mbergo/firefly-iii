@@ -616,6 +616,8 @@
 @endif
 
 
+@include('partials.ai-agent.floating-ball')
+
 </body>
 <!--end::Body-->
 </html>
