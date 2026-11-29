@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Http;
 use RuntimeException;
 
 /**
- * Multi-provider LLM client (OpenAI, OpenAI-compatible, Anthropic, Gemini) with tool calling.
+ * Multi-provider LLM client (OpenAI, Grok/xAI, OpenAI-compatible, Anthropic, Gemini) with tool calling.
  */
 final class LlmClient
 {
@@ -38,9 +38,10 @@ final class LlmClient
         }
 
         return match ($this->provider()) {
-            'anthropic' => 'claude-sonnet-4-20250514',
-            'gemini'    => 'gemini-2.5-flash',
-            default     => 'gpt-4o',
+            'grok', 'xai' => 'grok-3',
+            'anthropic'   => 'claude-sonnet-4-20250514',
+            'gemini'      => 'gemini-2.5-flash',
+            default       => 'gpt-4o',
         };
     }
 
@@ -75,7 +76,9 @@ final class LlmClient
     {
         $baseUrl = rtrim((string) config('ai_agent.base_url', ''), '/');
         if ('' === $baseUrl) {
-            $baseUrl = 'https://api.openai.com/v1';
+            $baseUrl = in_array($this->provider(), ['grok', 'xai'], true)
+                ? 'https://api.x.ai/v1'
+                : 'https://api.openai.com/v1';
         }
         $apiKey  = (string) config('ai_agent.api_key', '');
         $timeout = (int) config('ai_agent.timeout', 90);

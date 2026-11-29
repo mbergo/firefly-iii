@@ -18,7 +18,7 @@ return [
     | LLM Provider Configuration
     |--------------------------------------------------------------------------
     |
-    | Supported providers: "openai", "anthropic", "gemini", "openai_compatible"
+    | Supported providers: "openai", "grok" (or "xai"), "anthropic", "gemini", "openai_compatible"
     |
     */
     'provider' => (string) env('AI_AGENT_PROVIDER', 'openai'),
