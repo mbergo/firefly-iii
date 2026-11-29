@@ -1473,3 +1473,16 @@ Route::group(
         //        Route::post('set-order/{bill}', ['uses' => 'Bill\IndexController@setOrder', 'as' => 'set-order']);
     }
 );
+
+// Floating AI Agent routes (authenticated users; hot code / artisan / shell actions also enforce owner role).
+Route::group(
+    ['middleware' => 'user-full-auth', 'namespace' => 'FireflyIII\Http\Controllers\AiAgent', 'prefix' => 'ai-agent', 'as' => 'ai-agent.'],
+    static function (): void {
+        Route::get('status', ['uses' => 'AiAgentController@status', 'as' => 'status']);
+        Route::post('chat', ['uses' => 'AiAgentController@chat', 'as' => 'chat']);
+        Route::get('proposals', ['uses' => 'AiAgentController@proposals', 'as' => 'proposals']);
+        Route::post('proposals/{proposalId}/approve', ['uses' => 'AiAgentController@approve', 'as' => 'proposals.approve']);
+        Route::post('proposals/{proposalId}/reject', ['uses' => 'AiAgentController@reject', 'as' => 'proposals.reject']);
+        Route::post('proposals/{proposalId}/rollback', ['uses' => 'AiAgentController@rollback', 'as' => 'proposals.rollback']);
+    }
+);
